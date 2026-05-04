@@ -1,0 +1,342 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+
+\title{Game-Theoretic Uplink Power Control for Resource Allocation in Cell-Free Massive MIMO Networks}
+
+\author{
+\IEEEauthorblockN{Wenhao Yang}
+\IEEEauthorblockA{
+Honors College, Northwestern Polytechnical University, Xi’an, Shaanxi, 710072, China
+\\}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Cell-free massive multiple-input multiple-output (MIMO) is a promising network architecture for future sixth-generation (6G) wireless systems. By removing conventional cell boundaries and allowing a large number of distributed access points (APs) to cooperatively serve users, cell-free massive MIMO can improve coverage uniformity and enhance the performance of cell-edge users. However, the uplink resource allocation problem becomes challenging because user transmit powers, distributed AP reception, and multi-user interference are tightly coupled. In this paper, a non-cooperative game-theoretic uplink power control scheme is investigated for cell-free massive MIMO networks. Each user is modeled as a rational player, and its transmit power is regarded as the strategy. A weighted utility function is designed by jointly considering spectral-efficiency gain, user fairness, and power-consumption cost. Based on the formulated game, an iterative best-response algorithm is developed to obtain a stable power allocation solution. The proposed scheme is evaluated in terms of spectral efficiency, energy efficiency, convergence behavior, and user fairness, and is compared with full-power, equal-power, and random-power allocation schemes. Simulation results show that the proposed game-theoretic method can suppress inefficient power competition while maintaining satisfactory transmission performance, providing a low-complexity and scalable framework for resource allocation in cell-free massive MIMO networks.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Cell-free massive MIMO, game theory, uplink power control, resource allocation, Nash equilibrium, energy efficiency.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Conventional cellular networks divide the service area into multiple cells, where each user is usually associated with a specific base station. Although this architecture has been widely adopted in modern wireless systems, it suffers from several inherent limitations. In particular, users located near cell edges often experience severe inter-cell interference and large path loss, resulting in degraded data rates and non-uniform coverage. With the rapid development of fifth-generation advanced (5G-Advanced) and sixth-generation (6G) wireless networks, more stringent requirements are imposed on spectral efficiency, energy efficiency, coverage reliability, and latency. These requirements motivate the exploration of new wireless network architectures beyond traditional cellular systems.
+
+Cell-free massive MIMO has emerged as an attractive distributed network architecture \cite{ngo2017cellfree,interdonato2019ubiquitous}. In a cell-free system, a large number of geographically distributed low-power APs are connected to a central processing unit (CPU) through fronthaul links. Instead of being served by a single base station, each user can be jointly served by multiple nearby APs over the same time-frequency resource. Such cooperative transmission and reception provide macro-diversity gains and reduce the distance between users and serving APs, thereby mitigating the cell-edge problem and improving service uniformity.
+
+Despite these advantages, cell-free massive MIMO introduces new resource allocation challenges. In the uplink, multiple users transmit signals simultaneously, and the transmit power of each user not only affects its own received signal strength but also changes the interference experienced by other users. If all users transmit with maximum power, some users may obtain stronger desired signals, but the resulting interference and energy consumption can significantly degrade the overall system performance. Therefore, uplink power control is a key issue in cell-free massive MIMO networks.
+
+Game theory provides a useful mathematical framework for modeling interactive decision-making among multiple users \cite{fudenberg1991game,han2012game}. In the uplink power control problem, each user can be regarded as a rational player that selects its transmit power according to its own utility and the current interference environment. Since the decision of one user influences the utilities of other users, the power control problem naturally has a game-theoretic structure.
+
+In this paper, we study a non-cooperative game-theoretic power control method for uplink cell-free massive MIMO networks. The main contributions are summarized as follows:
+\begin{itemize}
+    \item A simplified uplink system model for cell-free massive MIMO networks is established.
+    \item A weighted utility function is designed by considering spectral-efficiency benefit, fairness, and transmit-power cost.
+    \item A best-response-based iterative power control algorithm is developed to obtain a stable power allocation.
+    \item A simulation framework is presented to evaluate convergence, spectral efficiency, energy efficiency, and fairness.
+\end{itemize}
+
+\section{Related Work}
+
+Cell-free massive MIMO was initially compared with small-cell systems in \cite{ngo2017cellfree}, where it was shown that distributed cooperation can substantially improve the service quality of users that would otherwise suffer from unfavorable cell-edge conditions. Subsequent studies further investigated practical implementation issues, including scalable processing, fronthaul signaling, channel estimation, and centralized or distributed combining strategies \cite{interdonato2019ubiquitous,bjornson2020making}. These works indicate that cell-free massive MIMO can provide more uniform user performance than conventional cellular deployments, but they also reveal that system-level resource management is essential for realizing its potential gains.
+
+Power control is one of the most important resource allocation problems in wireless networks. In traditional cellular and multi-carrier systems, power control has been widely studied for interference management and energy-efficient transmission \cite{meshkati2006energy}. In cell-free massive MIMO, the problem becomes more complex because the desired signal and interference depend on the joint effect of multiple APs and multiple users. Centralized optimization methods can achieve strong performance, but they often require global channel state information and may incur high computational complexity, especially when the number of APs and users becomes large.
+
+Game-theoretic methods offer an alternative distributed perspective. By modeling users as rational decision makers, the interaction among users can be described through utility functions and equilibrium concepts \cite{han2012game}. Compared with purely centralized optimization, a game-theoretic formulation can reduce coordination requirements and provide insight into the tradeoff between individual benefit and system-level interference. Motivated by these observations, this paper applies a non-cooperative game to uplink power control in cell-free massive MIMO networks, with particular attention to spectral efficiency, energy efficiency, convergence, and fairness.
+
+\section{System Model}
+
+Consider an uplink cell-free massive MIMO system consisting of $M$ distributed APs and $K$ single-antenna users. All APs are connected to a CPU through fronthaul links. The users are randomly distributed in a two-dimensional service area, and each user can be cooperatively received by multiple APs.
+
+The channel coefficient between AP $m$ and user $k$ is denoted by
+\begin{equation}
+g_{mk} = \sqrt{\beta_{mk}} h_{mk},
+\end{equation}
+where $\beta_{mk}$ denotes the large-scale fading coefficient, including path loss and shadow fading, and $h_{mk}$ represents the small-scale fading coefficient. In this paper, $h_{mk}$ is modeled as a Rayleigh fading coefficient.
+
+During uplink transmission, the received signal at AP $m$ can be expressed as
+\begin{equation}
+y_m = \sum_{k=1}^{K} \sqrt{p_k} g_{mk} x_k + n_m,
+\end{equation}
+where $p_k$ is the transmit power of user $k$, $x_k$ is the transmitted symbol satisfying $\mathbb{E}\{|x_k|^2\}=1$, and $n_m$ is additive white Gaussian noise.
+
+To focus on the power control mechanism, an effective channel gain representation is adopted. The signal-to-interference-plus-noise ratio (SINR) of user $k$ is written as
+\begin{equation}
+\mathrm{SINR}_k =
+\frac{p_k G_{kk}}
+{\sum_{j\neq k} p_j G_{kj} + \sigma^2},
+\end{equation}
+where $G_{kk}$ denotes the effective desired channel gain of user $k$, $G_{kj}$ denotes the effective interference gain from user $j$ to user $k$, and $\sigma^2$ is the noise power.
+
+The spectral efficiency of user $k$ is given by
+\begin{equation}
+R_k = \log_2(1+\mathrm{SINR}_k).
+\end{equation}
+Accordingly, the sum spectral efficiency is defined as
+\begin{equation}
+R_{\mathrm{sum}} = \sum_{k=1}^{K} R_k.
+\end{equation}
+
+\section{Game-Theoretic Power Control}
+
+\subsection{Game Formulation}
+
+In the uplink power control problem, each user aims to improve its transmission rate by adjusting its transmit power. However, excessive transmit power increases energy consumption and causes stronger interference to other users. Therefore, a proper power control mechanism should balance the transmission benefit and the power cost.
+
+The non-cooperative power control game is defined as
+\begin{equation}
+\mathcal{G} = \{\mathcal{K}, \mathcal{P}, \mathcal{U}\},
+\end{equation}
+where $\mathcal{K}=\{1,2,\ldots,K\}$ is the set of users, $\mathcal{P}$ is the strategy space, and $\mathcal{U}$ is the set of utility functions.
+
+The strategy of user $k$ is its transmit power, constrained by
+\begin{equation}
+p_k \in [P_{\min},P_{\max}],
+\end{equation}
+where $P_{\min}$ and $P_{\max}$ denote the minimum QoS-oriented transmit power and the maximum transmit power, respectively.
+
+The utility function of user $k$ is defined as
+\begin{equation}
+U_k(p_k,p_{-k}) =
+w_k\log_2(1+\mathrm{SINR}_k) - \lambda p_k,
+\end{equation}
+where $p_{-k}$ represents the transmit powers of all users except user $k$, $\lambda$ is the power cost coefficient, and $w_k$ is a fairness weight. The first term represents the weighted spectral-efficiency benefit, while the second term penalizes power consumption. In the simulations, weak-channel users are assigned larger weights according to
+\begin{equation}
+w_k =
+\left[
+\left(\frac{\bar{G}}{G_{kk}}\right)^{1/2}
+\right]_{w_{\min}}^{w_{\max}},
+\end{equation}
+where $\bar{G}=(1/K)\sum_{k=1}^{K}G_{kk}$. This weighting discourages strong-channel users from dominating the power competition and improves rate fairness.
+
+For a given $p_{-k}$, user $k$ solves the following optimization problem:
+\begin{equation}
+p_k^* = \arg\max_{p_k\in[P_{\min},P_{\max}]} U_k(p_k,p_{-k}).
+\end{equation}
+
+A Nash equilibrium is reached when no user can improve its own utility by unilaterally changing its transmit power. Mathematically, a power vector $p^*=(p_1^*,p_2^*,\ldots,p_K^*)$ is a Nash equilibrium if
+\begin{equation}
+U_k(p_k^*,p_{-k}^*) \geq U_k(p_k,p_{-k}^*),
+\end{equation}
+for all $p_k\in[P_{\min},P_{\max}]$ and all $k\in\mathcal{K}$.
+
+\subsection{Best Response}
+
+For fixed transmit powers of other users, define the interference-plus-noise term for user $k$ as
+\begin{equation}
+I_k = \sum_{j\neq k} p_j G_{kj} + \sigma^2.
+\end{equation}
+Then the SINR of user $k$ can be rewritten as
+\begin{equation}
+\mathrm{SINR}_k = \frac{p_k G_{kk}}{I_k}.
+\end{equation}
+
+Let
+\begin{equation}
+a_k = \frac{G_{kk}}{I_k}.
+\end{equation}
+The utility function of user $k$ becomes
+\begin{equation}
+U_k = w_k\log_2(1+a_k p_k) - \lambda p_k.
+\end{equation}
+
+Taking the derivative with respect to $p_k$ and setting it to zero, the unconstrained best response is obtained as
+\begin{equation}
+p_k^{\mathrm{BR}} =
+\frac{w_k}{\lambda \ln 2} - \frac{1}{a_k}.
+\end{equation}
+
+Considering the power constraint, the constrained best response is
+\begin{equation}
+p_k^{\mathrm{BR}} =
+\left[
+\frac{w_k}{\lambda \ln 2} -
+\frac{I_k}{G_{kk}}
+\right]_{P_{\min}}^{P_{\max}},
+\end{equation}
+where $[x]_{P_{\min}}^{P_{\max}} = \min\{\max\{x,P_{\min}\},P_{\max}\}$.
+
+\subsection{Iterative Algorithm}
+
+Based on the best-response function, an iterative power update algorithm is developed. Each user updates its transmit power according to the current interference environment until convergence.
+
+\begin{table}[t]
+\caption{Best-Response-Based Uplink Power Control}
+\label{tab:algorithm}
+\centering
+\begin{tabular}{p{0.94\columnwidth}}
+\toprule
+\textbf{Input:} $K$, $M$, $P_{\min}$, $P_{\max}$, $\lambda$, relaxation factor $\rho$, threshold $\epsilon$, maximum iteration number $T_{\max}$.\\
+\textbf{Initialization:} Randomly initialize $p_k(0)$ for all $k$.\\
+\textbf{Repeat for} $t=1,2,\ldots,T_{\max}$:\\
+\quad For each user $k=1,2,\ldots,K$:\\
+\quad \quad Calculate $I_k=\sum_{j\neq k}p_jG_{kj}+\sigma^2$.\\
+\quad \quad Compute $p_k^{\mathrm{BR}}$ and set $p_k(t)=(1-\rho)p_k(t-1)+\rho p_k^{\mathrm{BR}}$.\\
+\quad End for.\\
+\quad If $\|p(t)-p(t-1)\| < \epsilon$, stop the iteration.\\
+\textbf{Output:} Final power vector, spectral efficiency, energy efficiency, and fairness index.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Equilibrium and Complexity Discussion}
+
+For any fixed $p_{-k}$, the utility function $U_k$ is continuous in $p_k$ over the compact and convex set $[P_{\min},P_{\max}]$. Moreover, $w_k\log_2(1+a_kp_k)$ is concave with respect to $p_k$ for $a_k>0$ and $w_k>0$, and the linear power penalty $-\lambda p_k$ preserves concavity. Therefore, each user has a well-defined best response under a given interference condition. Since the strategy set of each player is compact and convex and the utility function is continuous and concave with respect to the user's own strategy, the formulated non-cooperative game admits at least one Nash equilibrium under standard existence conditions.
+
+The uniqueness of the equilibrium depends on the coupling strength among users, which is determined by the effective interference gains $G_{kj}$. When cross-user interference is weak or the power cost coefficient $\lambda$ is sufficiently large, aggressive power competition is suppressed and the best-response mapping is more likely to become contractive. In strongly interference-limited scenarios, multiple local stable points may exist, and the final solution can depend on the initial power vector. This observation also highlights the role of $\lambda$: a small value emphasizes spectral-efficiency maximization, whereas a large value encourages energy-saving behavior.
+
+The proposed algorithm has low computational complexity. In each iteration, every user calculates its interference-plus-noise term and updates its transmit power using a closed-form best response. If the interference terms are computed directly, the complexity of one iteration is approximately $\mathcal{O}(K^2)$ because each user's interference depends on the powers of the other users. For $T$ iterations, the total complexity is $\mathcal{O}(TK^2)$. This is suitable for medium-scale simulation studies and can be further reduced by exploiting sparse user association or local AP clustering in practical cell-free deployments.
+
+\section{Simulation Results and Performance Evaluation}
+
+\subsection{Simulation Scenario}
+
+A square service area of $500\,\mathrm{m}\times500\,\mathrm{m}$ is considered. The APs and users are randomly deployed in the area. All users transmit in the uplink, and the distributed APs cooperatively receive user signals. The channel model includes path loss, Rayleigh small-scale fading, and additive Gaussian noise.
+
+\begin{table}[t]
+\caption{Simulation Parameters}
+\label{tab:parameters}
+\centering
+\begin{tabular}{lc}
+\toprule
+\textbf{Parameter} & \textbf{Value}\\
+\midrule
+Area size & $500\,\mathrm{m}\times500\,\mathrm{m}$\\
+Number of APs $M$ & 20, 40, 60\\
+Number of users $K$ & 5, 10, 20\\
+Maximum transmit power $P_{\max}$ & 100 mW\\
+Minimum transmit power $P_{\min}$ & 5 mW\\
+Noise power & -94 dBm\\
+Power cost coefficient $\lambda$ & 0.01, 0.03, 0.05, 0.07, 0.1\\
+Relaxation factor $\rho$ & 0.55\\
+Maximum number of iterations & 100\\
+Monte Carlo trials & 50\\
+Channel model & Path loss + Rayleigh fading\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The large-scale fading coefficient can be generated according to a distance-dependent path-loss model. For example, if $d_{mk}$ denotes the distance between AP $m$ and user $k$, $\beta_{mk}$ may be modeled as
+\begin{equation}
+\beta_{mk} = C_0 \left(\frac{d_{mk}}{d_0}\right)^{-\alpha} 10^{z_{mk}/10},
+\end{equation}
+where $C_0$ is the path-loss constant at the reference distance $d_0$, $\alpha$ is the path-loss exponent, and $z_{mk}$ denotes the shadow fading term in dB. The small-scale fading coefficient $h_{mk}$ is generated independently according to a circularly symmetric complex Gaussian distribution.
+
+For each network realization, the locations of APs and users are first generated, followed by the channel coefficients and effective gain matrix. Then all benchmark power control schemes are applied to the same channel realization to ensure a fair comparison. The final performance is averaged over multiple independent random realizations.
+
+\subsection{Benchmark Schemes}
+
+The proposed game-theoretic power control method is compared with the following benchmark schemes:
+\begin{itemize}
+    \item \textbf{Full Power:} all users transmit with the maximum power $P_{\max}$.
+    \item \textbf{Equal Power:} all users transmit with the same fixed power.
+    \item \textbf{Random Power:} each user randomly selects a transmit power within the feasible range.
+    \item \textbf{Game-Based Power Control:} users update their transmit powers using the proposed best-response algorithm.
+\end{itemize}
+
+\subsection{Performance Metrics}
+
+The average spectral efficiency is defined as
+\begin{equation}
+R_{\mathrm{avg}} = \frac{1}{K}\sum_{k=1}^{K} R_k.
+\end{equation}
+
+The sum spectral efficiency is
+\begin{equation}
+R_{\mathrm{sum}} = \sum_{k=1}^{K} R_k.
+\end{equation}
+
+The energy efficiency is defined as
+\begin{equation}
+EE =
+\frac{\sum_{k=1}^{K}R_k}
+{\sum_{k=1}^{K}p_k+P_c},
+\end{equation}
+where $P_c$ is the circuit power consumption.
+
+The Jain's fairness index is used to measure user fairness:
+\begin{equation}
+J =
+\frac{\left(\sum_{k=1}^{K} R_k\right)^2}
+{K\sum_{k=1}^{K} R_k^2}.
+\end{equation}
+A larger value of $J$ indicates more balanced user performance, and $J=1$ corresponds to perfect fairness.
+
+In addition to the average metrics, the minimum user spectral efficiency can also be recorded as
+\begin{equation}
+R_{\min} = \min_{k\in\mathcal{K}} R_k.
+\end{equation}
+This metric is particularly important in cell-free massive MIMO because one of the major motivations of the architecture is to improve the experience of weak or edge users. A power control scheme that only maximizes the sum rate may sacrifice low-rate users, whereas a balanced scheme should maintain a reasonable minimum rate.
+
+\subsection{Simulation Procedure}
+
+The numerical evaluation is conducted through the following steps. First, the APs and users are randomly dropped in the simulation area. Second, the channel gain matrix is generated according to the selected path-loss, shadowing, and fading models. Third, the proposed algorithm is initialized with random feasible transmit powers and iteratively updated until convergence or until the maximum number of iterations is reached. Fourth, the benchmark schemes are executed under the same channel conditions. Finally, the performance metrics are calculated and averaged over 50 independent Monte Carlo trials. In the simulation program, the power variable in the utility function is expressed in mW so that the coefficient $\lambda$ directly controls the cost per mW.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/convergence_utility.pdf}
+\hfill
+\includegraphics[width=0.48\textwidth]{figures/convergence_power_delta.pdf}
+\caption{Convergence behavior of the proposed game-based power control algorithm. The left figure shows the total utility, and the right figure shows the transmit-power variation during the iteration.}
+\label{fig:convergence}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.32\textwidth]{figures/avg_se_vs_users.pdf}
+\hfill
+\includegraphics[width=0.32\textwidth]{figures/ee_vs_lambda.pdf}
+\hfill
+\includegraphics[width=0.32\textwidth]{figures/fairness_vs_aps.pdf}
+\caption{Performance comparison of different power allocation schemes. The three figures present average spectral efficiency versus the number of users, energy efficiency versus the power cost coefficient, and Jain's fairness index versus the number of APs, respectively.}
+\label{fig:performance}
+\end{figure*}
+
+\subsection{Results and Discussion}
+
+Fig.~\ref{fig:convergence} shows the convergence behavior of the proposed algorithm when $M=40$, $K=10$, and $\lambda=0.05$. The total utility increases rapidly in the first several iterations and then approaches a stable value. Meanwhile, the transmit-power variation decreases with the iteration index. This verifies that the relaxed best-response update can reach a stable operating point within a limited number of iterations.
+
+The first plot in Fig.~\ref{fig:performance} compares the average spectral efficiency under different user numbers. When $K=20$, the proposed game-based method achieves an average spectral efficiency of about $2.63$ bit/s/Hz/user, while the full-power, equal-power, and random-power schemes achieve about $2.27$, $2.27$, and $2.23$ bit/s/Hz/user, respectively. This improvement comes from adaptive power reduction, which suppresses unnecessary multi-user interference.
+
+The second plot in Fig.~\ref{fig:performance} illustrates the energy efficiency under different values of $\lambda$. As $\lambda$ increases, the proposed method becomes more conservative in power usage and obtains a clear energy-efficiency advantage. For example, when $\lambda=0.1$, the proposed method achieves about $146.05$ bit/s/Hz/W, compared with $32.37$, $59.35$, and $60.72$ bit/s/Hz/W for the full-power, equal-power, and random-power schemes, respectively.
+
+The third plot in Fig.~\ref{fig:performance} presents Jain's fairness index for different AP densities. When $M=60$ and $K=20$, the proposed method reaches a fairness index of about $0.511$, while the full-power, equal-power, and random-power schemes obtain about $0.478$, $0.478$, and $0.458$, respectively. This confirms that the fairness weight in the utility function can help balance user rates while retaining the energy-saving benefit of game-based power control.
+
+\section{Conclusion}
+
+This paper investigated a game-theoretic uplink power control scheme for resource allocation in cell-free massive MIMO networks. A non-cooperative game was formulated by modeling each user as a rational player whose strategy is the uplink transmit power. A weighted utility function was designed to balance spectral-efficiency benefit, user fairness, and power-consumption cost. Based on the derived best-response function, an iterative power control algorithm was proposed to obtain a stable power allocation.
+
+Compared with full-power, equal-power, and random-power allocation schemes, the simulation results show that the proposed method reduces inefficient power competition, improves energy efficiency, and enhances Jain fairness while maintaining satisfactory spectral efficiency. Future work may extend this framework to joint AP selection, user association, pilot allocation, Stackelberg game formulation, matching theory, and deep-reinforcement-learning-based resource optimization.
+
+\begin{thebibliography}{1}
+
+\bibitem{ngo2017cellfree}
+H. Q. Ngo, A. Ashikhmin, H. Yang, E. G. Larsson, and T. L. Marzetta, ``Cell-free massive MIMO versus small cells,'' \emph{IEEE Transactions on Wireless Communications}, vol. 16, no. 3, pp. 1834--1850, Mar. 2017.
+
+\bibitem{interdonato2019ubiquitous}
+G. Interdonato, E. Bjornson, H. Q. Ngo, P. Frenger, and E. G. Larsson, ``Ubiquitous cell-free massive MIMO communications,'' \emph{EURASIP Journal on Wireless Communications and Networking}, vol. 2019, no. 1, 2019.
+
+\bibitem{bjornson2020making}
+E. Bjornson and L. Sanguinetti, ``Making cell-free massive MIMO competitive with MMSE processing and centralized implementation,'' \emph{IEEE Transactions on Wireless Communications}, vol. 19, no. 1, pp. 77--90, Jan. 2020.
+
+\bibitem{fudenberg1991game}
+D. Fudenberg and J. Tirole, \emph{Game Theory}. Cambridge, MA, USA: MIT Press, 1991.
+
+\bibitem{han2012game}
+Z. Han, D. Niyato, W. Saad, T. Basar, and A. Hjorungnes, \emph{Game Theory in Wireless and Communication Networks}. Cambridge, U.K.: Cambridge University Press, 2012.
+
+\bibitem{meshkati2006energy}
+F. Meshkati, M. Chiang, H. V. Poor, and S. C. Schwartz, ``A game-theoretic approach to energy-efficient power control in multicarrier CDMA systems,'' \emph{IEEE Journal on Selected Areas in Communications}, vol. 24, no. 6, pp. 1115--1129, Jun. 2006.
+
+\end{thebibliography}
+
+\end{document}
