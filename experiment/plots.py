@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 from typing import Iterable
 
-from .config import COLORS, MARKERS
+from .config import COLORS, CONTRAST_COLORS, LINE_DASHES, MARKERS
 from .pdf_canvas import PdfCanvas
 
 
@@ -32,12 +32,29 @@ def draw_line_chart(
     all_y = [y for _, ys in series.values() for y in ys]
     xmin, xmax = min(all_x), max(all_x)
     ymin, ymax = nice_range(all_y)
+    if title in (
+        "Energy Efficiency Versus Power Cost",
+        "Fairness Versus AP Density",
+    ):
+        ymax += 0.32 * max(ymax - ymin, 1e-12)
 
     def sx(x: float) -> float:
         return left + (x - xmin) / max(xmax - xmin, 1e-12) * (right - left)
 
     def sy(y: float) -> float:
         return bottom + (y - ymin) / max(ymax - ymin, 1e-12) * (top - bottom)
+
+    use_contrast_style = len(series) > 1
+
+    def series_color(name: str) -> tuple[int, int, int]:
+        if use_contrast_style:
+            return CONTRAST_COLORS.get(name, COLORS.get(name, (0, 0, 0)))
+        return COLORS.get(name, (0, 0, 0))
+
+    def series_dash(name: str) -> list[float] | None:
+        if use_contrast_style:
+            return LINE_DASHES.get(name)
+        return [4.0, 2.5] if name == "Equal Power" else None
 
     canvas.color((255, 255, 255))
     canvas.rect_fill(0, 0, canvas.width, canvas.height)
@@ -75,9 +92,9 @@ def draw_line_chart(
         canvas.line(px, bottom - 3, px, bottom)
 
     for name, (xs, ys) in series.items():
-        canvas.color(COLORS.get(name, (0, 0, 0)))
-        canvas.line_width(1.4 if name == "Game-Based" else 1.0)
-        canvas.line_dash([4.0, 2.5] if name == "Equal Power" else None)
+        canvas.color(series_color(name))
+        canvas.line_width(1.6 if name == "Game-Based" else 1.15)
+        canvas.line_dash(series_dash(name))
         pts = [(sx(x), sy(y)) for x, y in zip(xs, ys)]
         canvas.polyline(pts)
         canvas.line_dash(None)
@@ -123,7 +140,10 @@ def _draw_legend(
         "Fairness Versus AP Density",
     ):
         box_x = left + 10.0
-        box_y = top - box_h - 8.0
+        box_y = top - box_h + 4.0
+    elif title == "Operator Price Selection":
+        box_x = right - box_w - 10.0
+        box_y = bottom + 8.0
     else:
         box_x = right - box_w - 10.0
         box_y = top - box_h - 8.0
@@ -137,12 +157,18 @@ def _draw_legend(
     for row, name in enumerate(names):
         x = box_x + pad_x
         y = box_y + box_h - pad_y - row_h * (row + 1) + 2.0
-        canvas.color(COLORS.get(name, (0, 0, 0)))
+        use_contrast_style = len(names) > 1
+        color = CONTRAST_COLORS.get(name, COLORS.get(name, (0, 0, 0))) if use_contrast_style else COLORS.get(name, (0, 0, 0))
+        dash = LINE_DASHES.get(name) if use_contrast_style else ([4.0, 2.5] if name == "Equal Power" else None)
+        canvas.color(color)
         canvas.line_width(1.2)
-        canvas.line_dash([4.0, 2.5] if name == "Equal Power" else None)
-        canvas.line(x, y + 3, x + line_len, y + 3)
+        canvas.line_dash(dash)
+        if title == "Operator Price Selection" and name == "Selected Price":
+            canvas.marker(x + line_len / 2, y + 3, MARKERS.get(name, "circle"), 2.8)
+        else:
+            canvas.line(x, y + 3, x + line_len, y + 3)
+            canvas.marker(x + line_len / 2, y + 3, MARKERS.get(name, "circle"), 2.3)
         canvas.line_dash(None)
-        canvas.marker(x + line_len / 2, y + 3, MARKERS.get(name, "circle"), 2.3)
         canvas.color((30, 30, 30))
         canvas.text(x + text_gap, y, name, text_size)
 

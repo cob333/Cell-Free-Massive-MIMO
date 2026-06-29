@@ -11,6 +11,8 @@
 3. 是否能在降低发射功率的同时提高能量效率；
 4. 公平性权重 \(w_k\) 是否能改善用户间性能均衡；
 5. 与更强 baseline，例如 fractional power control 和 unweighted game，相比是否具有更好的综合折中。
+6. 与具有全局信息的 centralized search 参考方案相比，分布式博弈算法是否能接近集中式性能；
+7. CPU/operator 是否能够通过扫描 \(\lambda\) 选择较优价格 \(\lambda^*\)。
 
 ## 2. 系统模型
 
@@ -123,7 +125,7 @@ p_k(t)=(1-\rho)p_k(t-1)+\rho p_k^{\mathrm{BR}},
 
 ## 4. Baseline 对比方案
 
-实验中对比了 6 种功率控制方法。
+实验中对比了 7 种功率控制方法。
 
 ### 4.1 Full Power
 
@@ -159,7 +161,19 @@ p_k=0.5P_{\max}.
 
 该方法通常具有较好公平性，但可能消耗更多功率。
 
-### 4.5 Unweighted Game
+### 4.5 Centralized Search
+
+该方法作为集中式参考方案。CPU 假设知道全局有效信道增益矩阵，并在离散功率集合：
+
+\[
+\{P_{\min},0.25P_{\max},0.5P_{\max},0.75P_{\max},P_{\max}\}
+\]
+
+上进行坐标搜索，以最大化与本文方法一致的全局加权效用。
+
+该方法不是分布式算法，需要更多全局信息和集中式计算，因此主要用于作为 centralized reference。
+
+### 4.6 Unweighted Game
 
 该方法使用相同的博弈论最优响应算法，但设置：
 
@@ -169,7 +183,7 @@ w_k=1.
 
 该 baseline 用于验证公平性权重 \(w_k\) 的作用。
 
-### 4.6 Game-Based Power Control
+### 4.7 Game-Based Power Control
 
 本文提出的方法，使用带公平性权重的效用函数和最优响应更新。
 
@@ -348,6 +362,7 @@ figures/avg_se_vs_users.pdf
 
 ```text
 figures/ee_vs_lambda.pdf
+figures/operator_objective_vs_lambda.pdf
 ```
 
 该图比较不同功率代价系数 \(\lambda\) 下的能量效率。
@@ -357,6 +372,8 @@ figures/ee_vs_lambda.pdf
 - \(\lambda\) 越大，博弈算法越倾向于降低发射功率；
 - unweighted game 能效可能最高，但公平性较差；
 - 本文方法在能效和公平性之间取得更平衡的折中。
+- `operator_objective_vs_lambda.pdf` 展示 CPU/operator 如何根据
+  \(V_{\mathrm{op}}(\lambda)\) 从候选集合中选择价格 \(\lambda^*\)。
 
 ### 8.5 公平性对比
 
@@ -433,7 +450,9 @@ pdflatex -interaction=nonstopmode cell_free_game_power_control.tex
 2. 与 full power、equal power 和 random power 相比，本文方法能获得更高频谱效率；
 3. 与 fractional power control 相比，本文方法能量效率更高；
 4. 与 unweighted game 相比，本文方法公平性更好；
-5. 本文方法并非在所有单一指标上都最优，而是在频谱效率、能量效率和公平性之间实现更均衡的折中。
+5. 与 centralized search 相比，本文方法在不依赖完整集中式搜索的情况下接近其频谱效率表现；
+6. operator price selection 实验表明，CPU/operator 可以通过扫描候选 \(\lambda\) 选择较优价格；
+7. 本文方法并非在所有单一指标上都最优，而是在频谱效率、能量效率和公平性之间实现更均衡的折中。
 
 ## 12. 与结课报告要求的对应关系
 
@@ -444,7 +463,9 @@ pdflatex -interaction=nonstopmode cell_free_game_power_control.tex
 3. 效用函数：用户效用由频谱效率收益、公平性权重和功率代价组成；
 4. 理论分析：论文给出了最优响应、Nash 均衡存在性、收敛条件和复杂度讨论；
 5. 分布式算法：用户只需局部有效信道、聚合干扰和广播价格即可更新功率；
-6. 仿真验证：实验比较了 full power、equal power、random power、fractional power、unweighted game 和本文方法；
-7. 代码复现：运行 `python3 simulate_game_power_control.py` 即可重新生成主要实验结果和论文图片。
+6. 仿真验证：实验比较了 full power、equal power、random power、fractional power、centralized search、unweighted game 和本文方法；
+7. 集中式参考：实验加入 centralized search，用于满足“与集中式最优或简单 baseline 对比”的要求；
+8. 价格机制：实验加入 operator objective versus price，用于展示 leader 价格选择过程；
+9. 代码复现：运行 `python3 simulate_game_power_control.py` 即可重新生成主要实验结果和论文图片。
 
 其中，\(\lambda\) 扫描实验可解释为 CPU/operator 的 price-setting 实验：较大的 \(\lambda\) 会促使用户降低发射功率，从而提升能量效率；较小的 \(\lambda\) 则更偏向速率提升。实际系统可根据频谱效率、能量效率和公平性需求选择合适的价格参数。

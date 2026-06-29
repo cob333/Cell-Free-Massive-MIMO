@@ -10,7 +10,7 @@ from .channel import make_gain_matrix
 from .config import SCHEMES, SEED
 from .metrics import Metrics, evaluate
 from .plots import draw_line_chart, draw_network_architecture
-from .power_control import game_power_control, powers_for_scheme
+from .power_control import game_power_control, operator_objective, powers_for_scheme
 
 
 def average_metrics(
@@ -46,9 +46,32 @@ def average_metrics(
     return output
 
 
+def average_operator_scores(
+    m_ap: int,
+    k_user: int,
+    lambdas: list[float],
+    trials: int,
+    seed_offset: int,
+) -> dict[float, float]:
+    totals = {lam: 0.0 for lam in lambdas}
+    for trial in range(trials):
+        channel_rng = random.Random(SEED + seed_offset * 10000 + trial)
+        gains = make_gain_matrix(m_ap, k_user, channel_rng)
+        for idx, lam in enumerate(lambdas):
+            scheme_rng = random.Random(SEED + seed_offset * 10000 + trial * 113 + idx)
+            power = powers_for_scheme("Game-Based", gains, lam, scheme_rng)
+            totals[lam] += operator_objective(gains, power)
+    return {lam: totals[lam] / trials for lam in lambdas}
+
+
 def write_results_csv(path: str, rows: list[dict[str, object]]) -> None:
+    fieldnames: list[str] = []
+    for row in rows:
+        for key in row.keys():
+            if key not in fieldnames:
+                fieldnames.append(key)
     with open(path, "w", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=rows[0].keys())
+        writer = csv.DictWriter(fh, fieldnames=fieldnames, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -116,6 +139,30 @@ def run_all() -> None:
         "Power cost coefficient lambda",
         "Energy efficiency (bit/s/Hz/W)",
         "Energy Efficiency Versus Power Cost",
+    )
+
+    operator_scores = average_operator_scores(40, 10, lambdas, trials=50, seed_offset=70)
+    best_lambda = max(operator_scores, key=operator_scores.get)
+    objective_series = {
+        "Operator Objective": (lambdas[:], [operator_scores[lam] for lam in lambdas]),
+        "Selected Price": ([best_lambda], [operator_scores[best_lambda]]),
+    }
+    for lam in lambdas:
+        rows.append(
+            {
+                "experiment": "operator_objective_vs_lambda",
+                "x": lam,
+                "scheme": "Game-Based",
+                "operator_objective": operator_scores[lam],
+                "selected_lambda": best_lambda,
+            }
+        )
+    draw_line_chart(
+        "figures/operator_objective_vs_lambda.pdf",
+        objective_series,
+        "Power cost coefficient lambda",
+        "Operator objective",
+        "Operator Price Selection",
     )
 
     aps = [20, 40, 60]

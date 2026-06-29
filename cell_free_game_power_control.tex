@@ -38,7 +38,7 @@ Honors College, Northwestern Polytechnical University, Xi'an, Shaanxi, 710072, C
 \maketitle
 
 \begin{abstract}
-Cell-free massive multiple-input multiple-output (MIMO) improves coverage uniformity by allowing multiple distributed access points (APs) to jointly serve users. In the uplink, power control remains difficult because each user's transmit power changes both its desired signal strength and the interference observed by other users. We formulate uplink power control as a hierarchical game: the CPU/operator sets a power price, and the users respond through a fairness-aware non-cooperative power-control game. Each user selects its transmit power to maximize a weighted utility that includes spectral efficiency, fairness compensation, and power cost. We derive a closed-form best response and use a relaxed iterative update to obtain a stable low-complexity power allocation. Simulations against full-power, equal-power, random-power, fractional-power, and unweighted-game baselines show that the proposed scheme improves energy efficiency and fairness while maintaining competitive spectral efficiency.
+Cell-free massive multiple-input multiple-output (MIMO) improves coverage uniformity by allowing multiple distributed access points (APs) to jointly serve users. In the uplink, power control remains difficult because each user's transmit power changes both its desired signal strength and the interference observed by other users. We formulate uplink power control as a hierarchical game: the CPU/operator sets a power price, and the users respond through a fairness-aware non-cooperative power-control game. Each user selects its transmit power to maximize a weighted utility that includes spectral efficiency, fairness compensation, and power cost. We derive a closed-form best response and use a relaxed iterative update to obtain a stable low-complexity power allocation. Simulations against full-power, equal-power, random-power, fractional-power, centralized-search, and unweighted-game baselines show that the proposed scheme improves energy efficiency and fairness while maintaining competitive spectral efficiency.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -54,7 +54,7 @@ We develop a hierarchical power-control framework for the uplink of cell-free ma
     \item A tractable uplink cell-free massive MIMO model is established using effective desired and interference channel gains.
     \item A two-level game interpretation is introduced, where the CPU/operator selects the power price and users respond through a fairness-aware non-cooperative power-control game.
     \item A closed-form user best-response expression and a relaxed distributed power-update algorithm are derived.
-    \item Simulation results evaluate convergence, user-side performance, and the impact of the operator-controlled price against multiple baselines.
+    \item Simulation results evaluate convergence, user-side performance, centralized-search comparison, and the impact of the operator-controlled price against multiple baselines.
 \end{itemize}
 
 \section{Related Work}
@@ -266,6 +266,7 @@ Noise power & -94 dBm\\
 Operator price $\lambda$ & 0.01, 0.03, 0.05, 0.07, 0.1\\
 Fairness weight bounds & $w_{\min}=0.6$, $w_{\max}=2.5$\\
 Fractional power exponent & 0.5\\
+Operator objective weights & $\alpha=1$, $\beta=5$, $\gamma=5$\\
 Circuit power $P_c$ & 0.1 W\\
 Relaxation factor $\rho$ & 0.55\\
 Maximum number of iterations & 100\\
@@ -292,6 +293,7 @@ The proposed game-theoretic power-control method is compared with the following 
     \item \textbf{Equal Power:} all users transmit with an identical fixed power.
     \item \textbf{Random Power:} each user randomly selects a feasible transmit power.
     \item \textbf{Fractional Power:} users apply a channel-aware fractional power-control rule with exponent 0.5.
+    \item \textbf{Centralized Search:} the CPU uses global effective channel knowledge and coordinate search over a discrete power set to maximize the same weighted global utility.
     \item \textbf{Unweighted Game:} users apply the same best-response update with $w_k=1$, thereby isolating the contribution of the proposed fairness weight.
     \item \textbf{Game-Based Power Control:} users update their transmit powers according to the proposed weighted best-response algorithm.
 \end{itemize}
@@ -332,7 +334,7 @@ This metric is important in cell-free massive MIMO because a major objective of 
 
 \subsection{Simulation Procedure}
 
-The numerical evaluation proceeds as follows. First, APs and users are randomly dropped in the simulation region. Second, the channel-gain matrix is generated according to the selected path-loss, shadowing, and fading models. Third, the CPU/operator selects or sweeps the price coefficient $\lambda$, after which the proposed user-side algorithm is initialized with random feasible transmit powers and iteratively updated until convergence or until the maximum number of iterations is reached. Fourth, all benchmark schemes are executed under identical channel conditions. Finally, the performance metrics are averaged over 50 independent Monte Carlo trials. In the simulation program, the power variable in the utility function is expressed in mW so that $\lambda$ directly controls the cost per mW.
+The numerical evaluation proceeds as follows. First, APs and users are randomly dropped in the simulation region. Second, the channel-gain matrix is generated according to the selected path-loss, shadowing, and fading models. Third, the CPU/operator selects or sweeps the price coefficient $\lambda$, after which the proposed user-side algorithm is initialized with random feasible transmit powers and iteratively updated until convergence or until the maximum number of iterations is reached. Fourth, all benchmark schemes are executed under identical channel conditions. The centralized-search baseline is evaluated with global effective channel knowledge and therefore serves as an upper-reference method rather than a distributed algorithm. Finally, the performance metrics are averaged over 50 independent Monte Carlo trials. In the simulation program, the power variable in the utility function is expressed in mW so that $\lambda$ directly controls the cost per mW.
 
 \subsection{Results and Discussion}
 
@@ -365,7 +367,7 @@ Fig.~\ref{fig:conv_delta} shows that the power-update norm decreases with the it
 \label{fig:avg_se}
 \end{figure}
 
-Fig.~\ref{fig:avg_se} compares the average spectral efficiency for different numbers of users. When $K=20$, the proposed game-based method achieves approximately $2.63$ bit/s/Hz/user, whereas the full-power, equal-power, random-power, fractional-power, and unweighted-game schemes achieve approximately $2.27$, $2.27$, $2.23$, $2.30$, and $2.49$ bit/s/Hz/user, respectively.
+Fig.~\ref{fig:avg_se} compares the average spectral efficiency for different numbers of users. When $K=20$, the proposed game-based method achieves approximately $2.63$ bit/s/Hz/user. The centralized-search reference also gives approximately $2.63$ bit/s/Hz/user, while the full-power, equal-power, random-power, fractional-power, and unweighted-game schemes achieve approximately $2.27$, $2.27$, $2.24$, $2.30$, and $2.49$ bit/s/Hz/user, respectively. The small gap between the distributed game and the centralized-search reference indicates that the proposed best-response update can approach a strong centralized benchmark under the considered setting.
 
 \subsubsection{Operator Price Setting and Energy Efficiency}
 
@@ -376,7 +378,16 @@ Fig.~\ref{fig:avg_se} compares the average spectral efficiency for different num
 \label{fig:ee}
 \end{figure}
 
-Fig.~\ref{fig:ee} illustrates the impact of the CPU/operator price $\lambda$ on energy efficiency. Increasing $\lambda$ imposes a stronger penalty on transmit power and shifts the user-side equilibrium toward lower-power operation. When $\lambda=0.1$, the proposed method achieves approximately $146.05$ bit/s/Hz/W. The unweighted game obtains higher energy efficiency because it reduces transmit power more aggressively; however, this improvement is achieved at the expense of weaker fairness. Thus, the $\lambda$ sweep provides an operator-side tool for selecting an operating point according to the desired rate-energy-fairness tradeoff.
+Fig.~\ref{fig:ee} illustrates the impact of the CPU/operator price $\lambda$ on energy efficiency. Increasing $\lambda$ imposes a stronger penalty on transmit power and shifts the user-side equilibrium toward lower-power operation. When $\lambda=0.1$, the proposed method achieves approximately $146.05$ bit/s/Hz/W. The centralized-search and unweighted-game references obtain higher energy efficiency because they reduce transmit power more aggressively; however, these gains require stronger centralized coordination or lead to weaker fairness. Thus, the $\lambda$ sweep provides an operator-side tool for selecting an operating point according to the desired rate-energy-fairness tradeoff.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{figures/operator_objective_vs_lambda.pdf}
+\caption{Operator objective versus the power cost coefficient for the proposed game-based method with $M=40$ and $K=10$.}
+\label{fig:operator_price}
+\end{figure}
+
+Fig.~\ref{fig:operator_price} evaluates the price-setting decision using $V_{\mathrm{op}}(\lambda)$. Among the tested candidate prices, $\lambda=0.07$ gives the largest average operator objective. This result gives a simple Stackelberg-style implementation: the CPU/operator first selects $\lambda^*$ from a candidate set, and users then converge to the corresponding lower-level Nash equilibrium through distributed best-response updates.
 
 \subsubsection{Fairness and Ablation}
 

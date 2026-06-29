@@ -6,7 +6,7 @@ import math
 import random
 
 from .config import EPS, FPC_EXPONENT, MAX_ITER, NOISE_W, PMAX_MW, PMIN_MW, RELAXATION, W_MAX, W_MIN
-from .metrics import rates_from_power
+from .metrics import evaluate, rates_from_power
 
 
 def fairness_weights(gains: list[list[float]]) -> list[float]:
@@ -29,6 +29,13 @@ def utility_sum(
     rates = rates_from_power(gains, power_mw)
     weights = fairness_weights(gains) if weighted else [1.0 for _ in range(len(gains))]
     return sum(weights[k] * rates[k] - lambda_cost * power_mw[k] for k in range(len(power_mw)))
+
+
+def operator_objective(gains: list[list[float]], power_mw: list[float]) -> float:
+    """Network-side score used to select the operator price in the simulations."""
+    metrics = evaluate(gains, power_mw)
+    alpha, beta, gamma = 1.0, 5.0, 5.0
+    return alpha * metrics.sum_se + beta * metrics.fairness - gamma * metrics.total_power_w
 
 
 def game_power_control(
@@ -82,6 +89,39 @@ def fractional_power_control(gains: list[list[float]]) -> list[float]:
     return power
 
 
+def centralized_search_power_control(gains: list[list[float]], lambda_cost: float) -> list[float]:
+    """Coordinate-search reference with global channel knowledge at the CPU.
+
+    The search maximizes the same weighted global utility used by the proposed
+    game, but it updates powers centrally over a discrete candidate set.
+    """
+    k_user = len(gains)
+    candidates = [PMIN_MW, 0.25 * PMAX_MW, 0.5 * PMAX_MW, 0.75 * PMAX_MW, PMAX_MW]
+    power = [0.5 * PMAX_MW for _ in range(k_user)]
+    best_value = utility_sum(gains, power, lambda_cost, weighted=True)
+
+    improved = True
+    passes = 0
+    while improved and passes < 8:
+        improved = False
+        passes += 1
+        for k in range(k_user):
+            current_best_power = power[k]
+            current_best_value = best_value
+            for candidate in candidates:
+                trial = power[:]
+                trial[k] = candidate
+                value = utility_sum(gains, trial, lambda_cost, weighted=True)
+                if value > current_best_value + 1e-9:
+                    current_best_value = value
+                    current_best_power = candidate
+            if current_best_power != power[k]:
+                power[k] = current_best_power
+                best_value = current_best_value
+                improved = True
+    return power
+
+
 def powers_for_scheme(
     scheme: str,
     gains: list[list[float]],
@@ -94,9 +134,11 @@ def powers_for_scheme(
     if scheme == "Equal Power":
         return [0.5 * PMAX_MW for _ in range(k_user)]
     if scheme == "Random Power":
-        return [rng.uniform(0.0, PMAX_MW) for _ in range(k_user)]
+        return [rng.uniform(PMIN_MW, PMAX_MW) for _ in range(k_user)]
     if scheme == "Fractional Power":
         return fractional_power_control(gains)
+    if scheme == "Centralized Search":
+        return centralized_search_power_control(gains, lambda_cost)
     if scheme == "Unweighted Game":
         power, _, _ = game_power_control(gains, lambda_cost, rng, weighted=False)
         return power
