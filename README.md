@@ -56,7 +56,7 @@ open sims/index.html
 - `Game-Based`：本文的加权博弈式功率控制方法，采用迭代最优响应更新。
 - `Unweighted Game`：不考虑公平性权重的博弈式功率控制，用于消融对比。
 - `Centralized Search`：CPU/operator 掌握全局信息后的集中式坐标搜索，通常作为性能上界型 baseline。
-- `Full Power`、`Equal Power`、`Random Power`、`Fractional Power`：固定功率或一次性功率分配 baseline，因此在迭代图中显示为水平参考线。
+- `Full Power`、`Equal Power`、`Random Power`、`Fractional Power`：固定功率或一次性功率分配 baseline。
 
 模拟器实时显示的内容包括：
 
@@ -68,22 +68,6 @@ open sims/index.html
 - Jain 公平性指数
 - 多个策略与 baseline 的总效用收敛对比
 
-注意：前端模拟器侧重交互演示，采用轻量化信道和功率更新模型；论文中的正式实验结果仍以 `simulate_game_power_control.py` 生成的 `figures/` 和 `results/` 为准。
-
-## 编译论文
-
-生成实验图片后，运行：
-
-```bash
-pdflatex -interaction=nonstopmode cell_free_game_power_control.tex
-pdflatex -interaction=nonstopmode cell_free_game_power_control.tex
-```
-
-编译结果为：
-
-```text
-cell_free_game_power_control.pdf
-```
 
 ## 项目结构
 
