@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1777887014.63909 "/Users/yangwenhaomac/Desktop/Tele/Cell_Free_Massive_MIMO/cell_free_game_power_control.tex" "cell_free_game_power_control.pdf" "cell_free_game_power_control" 1777887015.49005 0
-  "/Users/yangwenhaomac/Desktop/Tele/Cell_Free_Massive_MIMO/cell_free_game_power_control.tex" 1777887014.32677 23513 6bfdcc9e2ff4d57a8a4212078e9eb8e7 ""
+["pdflatex"] 1777921318.62895 "/Users/yangwenhaomac/Desktop/Tele/Cell_Free_Massive_MIMO/cell_free_game_power_control.tex" "cell_free_game_power_control.pdf" "cell_free_game_power_control" 1777921321.40987 0
+  "/Users/yangwenhaomac/Desktop/Tele/Cell_Free_Massive_MIMO/cell_free_game_power_control.tex" 1777921315.61892 25850 4dfdfab666d176709e0f7aa2bc70e486 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2024/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/tfm/adobe/times/ptmb7t.tfm" 1136768653 2172 fd0c924230362ff848a33632ed45dc23 ""
@@ -76,12 +76,21 @@
   "/usr/local/texlive/2024/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg" 1279039959 678 4792914a8f45be57bb98413425e4c7af ""
   "/usr/local/texlive/2024/texmf-dist/tex/latex/psnfss/ot1ptm.fd" 1137110629 961 15056f4a61917ceed3a44e4ac11fcc52 ""
   "/usr/local/texlive/2024/texmf-dist/tex/latex/tools/array.sty" 1698869629 12667 e4b5eb11e4b7239e6c8a52bbe074a6c6 ""
+  "/usr/local/texlive/2024/texmf-dist/tex/latex/url/url.sty" 1388531844 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "/usr/local/texlive/2024/texmf-dist/web2c/texmf.cnf" 1708706663 41649 5d6ae549fbbcb850a863f69aa41f3d10 ""
   "/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1728664143.99231 5467645 128b85b7cde5f5edc5cb7f1dd7ff8736 ""
   "/usr/local/texlive/2024/texmf-var/web2c/pdftex/pdflatex.fmt" 1728664112 8221427 32189987e85fb91ecc78400de30d6225 ""
   "/usr/local/texlive/2024/texmf.cnf" 1710266656 577 e590dabc9e28c5b61546e15f63eebcdf ""
-  "cell_free_game_power_control.aux" 1777887015.37744 2638 a7bb76ab2bccb7f00b353ecc5e69d7f3 "pdflatex"
-  "cell_free_game_power_control.tex" 1777887014.32677 23513 6bfdcc9e2ff4d57a8a4212078e9eb8e7 ""
+  "cell_free_game_power_control.aux" 1777921321.33302 5605 bc1e23dc55922667c253f968b4a0a772 "pdflatex"
+  "cell_free_game_power_control.tex" 1777921315.61892 25850 4dfdfab666d176709e0f7aa2bc70e486 ""
+  "figures/Cell-Free_MIMO.png" 1777919870 1575858 504c804734018a9b1fe52423710c0d48 ""
+  "figures/Game_Structure.png" 1777921243.75155 1294657 b733df8e005b51e25ae3411a35e42c00 ""
+  "figures/avg_se_vs_users.pdf" 1777902000.89971 7237 197bea7af6ac8e315063b17cfc14e966 ""
+  "figures/convergence_power_delta.pdf" 1777902000.12182 4565 01f7a9d5e0ee56116cb21368d160d7ed ""
+  "figures/convergence_utility.pdf" 1777902000.12146 4824 703aaf1b3c5b460945960e881bccbe0f ""
+  "figures/ee_vs_lambda.pdf" 1777902001.54286 7889 76efc2ad2442b49df7f6f5ab85b643ea ""
+  "figures/fairness_ablation_vs_users.pdf" 1777902000.90034 3540 50cece4089072305a217be544fa39082 ""
+  "figures/fairness_vs_aps.pdf" 1777902002.63604 6429 3a03b90b8c469f7f81cca1059bc9fb90 ""
   (generated)
   "cell_free_game_power_control.aux"
   "cell_free_game_power_control.log"
