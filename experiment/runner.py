@@ -111,6 +111,7 @@ def run_all() -> None:
             rows.append({"experiment": "avg_se_vs_users", "x": k_user, "scheme": scheme, **metrics[scheme].__dict__})
         for scheme in ablation_fairness_series:
             ablation_fairness_series[scheme][1].append(metrics[scheme].fairness)
+            rows.append({"experiment": "fairness_ablation_vs_users", "x": k_user, "scheme": scheme, **metrics[scheme].__dict__})
     draw_line_chart(
         "figures/avg_se_vs_users.pdf",
         avg_se_series,

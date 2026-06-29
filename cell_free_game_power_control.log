@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.10.12)  30 JUN 2026 01:03
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.10.12)  30 JUN 2026 01:13
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -255,44 +255,55 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
-** ATTENTION: Overriding command lockouts (line 10).
+(/usr/local/texlive/2024/texmf-dist/tex/latex/placeins/placeins.sty
+Package: placeins 2005/04/18  v 2.2
+)
+(/usr/local/texlive/2024/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count285
+\float@exts=\toks25
+\float@box=\box57
+\@float@everytoks=\toks26
+\@floatcapt=\box58
+)
+** ATTENTION: Overriding command lockouts (line 12).
 (/usr/local/texlive/2024/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-02-20 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count285
-\l__pdf_internal_box=\box57
+\l__color_backend_stack_int=\count286
+\l__pdf_internal_box=\box59
 )
 (./cell_free_game_power_control.aux)
 \openout1 = `cell_free_game_power_control.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 38.
+LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 38.
+LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 38.
+LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 38.
+LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 38.
+LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 38.
+LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 38.
+LaTeX Font Info:    ... okay on input line 38.
 
 -- Lines per column: 56 (exact).
 (/usr/local/texlive/2024/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count286
+\scratchcounter=\count287
 \scratchdimen=\dimen190
-\scratchbox=\box58
-\nofMPsegments=\count287
-\nofMParguments=\count288
-\everyMPshowfont=\toks25
-\MPscratchCnt=\count289
+\scratchbox=\box60
+\nofMPsegments=\count288
+\nofMParguments=\count289
+\everyMPshowfont=\toks27
+\MPscratchCnt=\count290
 \MPscratchDim=\dimen191
-\MPnumerator=\count290
-\makeMPintoPDFobject=\count291
-\everyMPtoPDFconversion=\toks26
+\MPnumerator=\count291
+\makeMPintoPDFobject=\count292
+\everyMPtoPDFconversion=\toks28
 ) (/usr/local/texlive/2024/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
@@ -302,30 +313,30 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Underfull \hbox (badness 1931) in paragraph at lines 40--42
+Underfull \hbox (badness 1931) in paragraph at lines 42--44
 []\OT1/ptm/b/it/9 Abstract\OT1/ptm/b/n/9 ---Cell-free mas-sive multiple-input m
 ultiple-output
  []
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 54.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 56.
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 54.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 56.
 
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Underfull \hbox (badness 3189) in paragraph at lines 52--54
+Underfull \hbox (badness 3189) in paragraph at lines 54--56
 \OT1/ptm/m/n/10 the up-link of cell-free mas-sive MIMO net-works. The
  []
 
 <figures/Cell-Free_MIMO.png, id=1, 383.7975pt x 307.1475pt>
 File: figures/Cell-Free_MIMO.png Graphic file (type png)
 <use figures/Cell-Free_MIMO.png>
-Package pdftex.def Info: figures/Cell-Free_MIMO.png  used on input line 72.
+Package pdftex.def Info: figures/Cell-Free_MIMO.png  used on input line 74.
 (pdftex.def)             Requested size: 231.83954pt x 185.54126pt.
 [1{/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/l
 ocal/texlive/2024/texmf-dist/fonts/enc/dvips/base/8r.enc}
@@ -335,10 +346,10 @@ ocal/texlive/2024/texmf-dist/fonts/enc/dvips/base/8r.enc}
 <figures/Game_Structure.png, id=16, 1541.76pt x 1027.84pt>
 File: figures/Game_Structure.png Graphic file (type png)
 <use figures/Game_Structure.png>
-Package pdftex.def Info: figures/Game_Structure.png  used on input line 116.
+Package pdftex.def Info: figures/Game_Structure.png  used on input line 118.
 (pdftex.def)             Requested size: 231.83954pt x 154.54575pt.
  [2 <./figures/Cell-Free_MIMO.png> <./figures/Game_Structure.png (PNG copy)>]
-Underfull \hbox (badness 4479) in paragraph at lines 175--176
+Underfull \hbox (badness 4479) in paragraph at lines 178--179
 []\OT1/ptm/m/n/10 For fixed trans-mit pow-ers of the other users, the
  []
 
@@ -347,43 +358,49 @@ Underfull \hbox (badness 4479) in paragraph at lines 175--176
 File: figures/convergence_utility.pdf Graphic file (type pdf)
 <use figures/convergence_utility.pdf>
 Package pdftex.def Info: figures/convergence_utility.pdf  used on input line 34
-5.
-(pdftex.def)             Requested size: 231.83954pt x 165.60088pt.
+8.
+(pdftex.def)             Requested size: 221.76123pt x 158.40083pt.
 <figures/convergence_power_delta.pdf, id=41, 421.575pt x 301.125pt>
 File: figures/convergence_power_delta.pdf Graphic file (type pdf)
 <use figures/convergence_power_delta.pdf>
 Package pdftex.def Info: figures/convergence_power_delta.pdf  used on input lin
-e 354.
-(pdftex.def)             Requested size: 231.83954pt x 165.60088pt.
+e 357.
+(pdftex.def)             Requested size: 221.76123pt x 158.40083pt.
 <figures/avg_se_vs_users.pdf, id=42, 421.575pt x 301.125pt>
 File: figures/avg_se_vs_users.pdf Graphic file (type pdf)
 <use figures/avg_se_vs_users.pdf>
-Package pdftex.def Info: figures/avg_se_vs_users.pdf  used on input line 365.
-(pdftex.def)             Requested size: 231.83954pt x 165.60088pt.
+Package pdftex.def Info: figures/avg_se_vs_users.pdf  used on input line 370.
+(pdftex.def)             Requested size: 221.76123pt x 158.40083pt.
 <figures/ee_vs_lambda.pdf, id=43, 421.575pt x 301.125pt>
 File: figures/ee_vs_lambda.pdf Graphic file (type pdf)
 <use figures/ee_vs_lambda.pdf>
-Package pdftex.def Info: figures/ee_vs_lambda.pdf  used on input line 376.
-(pdftex.def)             Requested size: 231.83954pt x 165.60088pt.
+Package pdftex.def Info: figures/ee_vs_lambda.pdf  used on input line 383.
+(pdftex.def)             Requested size: 221.76123pt x 158.40083pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
  [5 <./figures/convergence_utility.pdf> <./figures/convergence_power_delta.pdf>
  <./figures/avg_se_vs_users.pdf>]
 <figures/operator_objective_vs_lambda.pdf, id=50, 421.575pt x 301.125pt>
 File: figures/operator_objective_vs_lambda.pdf Graphic file (type pdf)
 <use figures/operator_objective_vs_lambda.pdf>
 Package pdftex.def Info: figures/operator_objective_vs_lambda.pdf  used on inpu
-t line 385.
-(pdftex.def)             Requested size: 231.83954pt x 165.60088pt.
+t line 392.
+(pdftex.def)             Requested size: 221.76123pt x 158.40083pt.
 <figures/fairness_vs_aps.pdf, id=51, 421.575pt x 301.125pt>
 File: figures/fairness_vs_aps.pdf Graphic file (type pdf)
 <use figures/fairness_vs_aps.pdf>
-Package pdftex.def Info: figures/fairness_vs_aps.pdf  used on input line 396.
-(pdftex.def)             Requested size: 231.83954pt x 165.60088pt.
+Package pdftex.def Info: figures/fairness_vs_aps.pdf  used on input line 405.
+(pdftex.def)             Requested size: 221.76123pt x 158.40083pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
 <figures/fairness_ablation_vs_users.pdf, id=52, 421.575pt x 301.125pt>
 File: figures/fairness_ablation_vs_users.pdf Graphic file (type pdf)
 <use figures/fairness_ablation_vs_users.pdf>
 Package pdftex.def Info: figures/fairness_ablation_vs_users.pdf  used on input 
-line 405.
-(pdftex.def)             Requested size: 231.83954pt x 165.60088pt.
+line 414.
+(pdftex.def)             Requested size: 221.76123pt x 158.40083pt.
  [6 <./figures/ee_vs_lambda.pdf> <./figures/operator_objective_vs_lambda.pdf> <
 ./figures/fairness_vs_aps.pdf> <./figures/fairness_ablation_vs_users.pdf>]
 
@@ -406,13 +423,13 @@ L3 programming layer <2024-02-20>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 3777 strings out of 474116
- 61709 string characters out of 5743681
- 1950187 words of memory out of 5000000
- 26109 multiletter control sequences out of 15000+600000
+ 3877 strings out of 474116
+ 63489 string characters out of 5743681
+ 1949187 words of memory out of 5000000
+ 26201 multiletter control sequences out of 15000+600000
  598387 words of font info for 110 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,13n,65p,1058b,258s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,13n,65p,1177b,258s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
 ></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.
 pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.p
@@ -434,7 +451,7 @@ exmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/20
 ist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2024/texmf-dist/fonts
 /type1/urw/times/utmr8a.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw
 /times/utmri8a.pfb>
-Output written on cell_free_game_power_control.pdf (7 pages, 2645953 bytes).
+Output written on cell_free_game_power_control.pdf (7 pages, 2646243 bytes).
 PDF statistics:
  152 PDF objects out of 1000 (max. 8388607)
  90 compressed objects within 1 object stream

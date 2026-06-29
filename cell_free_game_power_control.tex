@@ -6,6 +6,8 @@
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{url}
+\usepackage{placeins}
+\usepackage{float}
 
 \IEEEoverridecommandlockouts
 \setlength{\textfloatsep}{6pt plus 1pt minus 2pt}
@@ -29,7 +31,7 @@ Author email: yangwenhao2023@mail.nwpu.edu.cn
 \author{
 \IEEEauthorblockN{Wenhao Yang*\thanks{\projectfootnote}}
 \IEEEauthorblockA{
-Honors College, Northwestern Polytechnical University, Xi'an, Shaanxi, 710072, China
+*Honors College, Northwestern Polytechnical University, Xi'an, Shaanxi, 710072, China
 \\}
 }
 
@@ -111,7 +113,7 @@ In the uplink power-control problem, each user can improve its received signal s
 
 Fig.~\ref{fig:game_structure} illustrates the structure of the proposed uplink power-control game. The CPU/operator broadcasts a power-cost coefficient to guide network-level energy-aware operation. Given this price, the users form a non-cooperative subgame in which each user is a rational player and its strategy is the transmit power. A weighted utility function is constructed from the rate benefit, fairness weight, and power cost, and a stable operating point is approached through iterative best-response updates.
 
-\begin{figure}[!t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.92\columnwidth]{figures/Game_Structure.png}
 \caption{Structure of the proposed hierarchical price-setting and user power-control framework.}
@@ -132,6 +134,7 @@ V_{\mathrm{op}}(\lambda) =
 - \gamma \sum_{k=1}^{K}p_k^*(\lambda),
 \end{equation}
 where $p^*(\lambda)$ is the user-side equilibrium induced by the price, $J(\cdot)$ is Jain's fairness index, and $\alpha$, $\beta$, and $\gamma$ describe the operator preference for throughput, fairness, and energy saving. This report does not require the CPU to solve a complex bilevel program online. Instead, $\lambda$ is treated as a tunable network policy, and its effect is quantified through simulation.
+In this operator objective, the transmit-power term is evaluated in watts, consistent with the energy-efficiency calculation.
 
 For a fixed operator price $\lambda$, the lower-level non-cooperative power-control game among users is defined as
 \begin{equation}
@@ -259,7 +262,7 @@ A square service region of $500\,\mathrm{m}\times500\,\mathrm{m}$ is considered.
 \midrule
 Area size & $500\,\mathrm{m}\times500\,\mathrm{m}$\\
 Number of APs $M$ & 20, 40, 60\\
-Number of users $K$ & 5, 10, 20\\
+Number of users $K$ & 5, 10, 15, 20\\
 Maximum transmit power $P_{\max}$ & 100 mW\\
 Minimum transmit power $P_{\min}$ & 5 mW\\
 Noise power & -94 dBm\\
@@ -334,80 +337,88 @@ This metric is important in cell-free massive MIMO because a major objective of 
 
 \subsection{Simulation Procedure}
 
-The numerical evaluation proceeds as follows. First, APs and users are randomly dropped in the simulation region. Second, the channel-gain matrix is generated according to the selected path-loss, shadowing, and fading models. Third, the CPU/operator selects or sweeps the price coefficient $\lambda$, after which the proposed user-side algorithm is initialized with random feasible transmit powers and iteratively updated until convergence or until the maximum number of iterations is reached. Fourth, all benchmark schemes are executed under identical channel conditions. The centralized-search baseline is evaluated with global effective channel knowledge and therefore serves as an upper-reference method rather than a distributed algorithm. Finally, the performance metrics are averaged over 50 independent Monte Carlo trials. In the simulation program, the power variable in the utility function is expressed in mW so that $\lambda$ directly controls the cost per mW.
+The numerical evaluation proceeds as follows. First, APs and users are randomly dropped in the simulation region. Second, the channel-gain matrix is generated according to the selected path-loss, shadowing, and fading models. Third, the CPU/operator selects or sweeps the price coefficient $\lambda$, after which the proposed user-side algorithm is initialized with random feasible transmit powers and iteratively updated until convergence or until the maximum number of iterations is reached. Fourth, all benchmark schemes are executed under identical channel conditions. The centralized-search baseline is evaluated with global effective channel knowledge and therefore serves as a strong centralized heuristic reference rather than a distributed algorithm or an exact global optimum. Finally, the performance metrics are averaged over 50 independent Monte Carlo trials. In the simulation program, the power variable in the utility function is expressed in mW so that $\lambda$ directly controls the cost per mW; transmit power is converted to watts when SINR, energy efficiency, and the operator objective are evaluated.
 
 \subsection{Results and Discussion}
 
 \subsubsection{Convergence Behavior}
 
-\begin{figure}[!t]
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.92\columnwidth]{figures/convergence_utility.pdf}
+\includegraphics[width=0.88\columnwidth]{figures/convergence_utility.pdf}
 \caption{Total utility convergence of the proposed game-based power control algorithm for $M=40$, $K=10$, and $\lambda=0.05$.}
 \label{fig:conv_utility}
 \end{figure}
 
 Fig.~\ref{fig:conv_utility} shows that the total utility increases rapidly during the initial iterations and then approaches a stable value. This behavior indicates that the relaxed best-response update effectively improves the weighted utility under the considered channel realization.
 
-\begin{figure}[!t]
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.92\columnwidth]{figures/convergence_power_delta.pdf}
+\includegraphics[width=0.88\columnwidth]{figures/convergence_power_delta.pdf}
 \caption{Transmit-power variation during the best-response iteration for $M=40$, $K=10$, and $\lambda=0.05$.}
 \label{fig:conv_delta}
 \end{figure}
 
 Fig.~\ref{fig:conv_delta} shows that the power-update norm decreases with the iteration index, confirming the numerical convergence of the proposed algorithm in the simulated setting.
 
+\FloatBarrier
+
 \subsubsection{Spectral Efficiency}
 
-\begin{figure}[!t]
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.92\columnwidth]{figures/avg_se_vs_users.pdf}
+\includegraphics[width=0.88\columnwidth]{figures/avg_se_vs_users.pdf}
 \caption{Average spectral efficiency versus the number of users for different power allocation schemes with $M=40$ and $\lambda=0.05$.}
 \label{fig:avg_se}
 \end{figure}
 
 Fig.~\ref{fig:avg_se} compares the average spectral efficiency for different numbers of users. When $K=20$, the proposed game-based method achieves approximately $2.63$ bit/s/Hz/user. The centralized-search reference also gives approximately $2.63$ bit/s/Hz/user, while the full-power, equal-power, random-power, fractional-power, and unweighted-game schemes achieve approximately $2.27$, $2.27$, $2.24$, $2.30$, and $2.49$ bit/s/Hz/user, respectively. The small gap between the distributed game and the centralized-search reference indicates that the proposed best-response update can approach a strong centralized benchmark under the considered setting.
 
+\FloatBarrier
+
 \subsubsection{Operator Price Setting and Energy Efficiency}
 
-\begin{figure}[!t]
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.92\columnwidth]{figures/ee_vs_lambda.pdf}
+\includegraphics[width=0.88\columnwidth]{figures/ee_vs_lambda.pdf}
 \caption{Energy efficiency versus the power cost coefficient for different power allocation schemes with $M=40$ and $K=10$.}
 \label{fig:ee}
 \end{figure}
 
 Fig.~\ref{fig:ee} illustrates the impact of the CPU/operator price $\lambda$ on energy efficiency. Increasing $\lambda$ imposes a stronger penalty on transmit power and shifts the user-side equilibrium toward lower-power operation. When $\lambda=0.1$, the proposed method achieves approximately $146.05$ bit/s/Hz/W. The centralized-search and unweighted-game references obtain higher energy efficiency because they reduce transmit power more aggressively; however, these gains require stronger centralized coordination or lead to weaker fairness. Thus, the $\lambda$ sweep provides an operator-side tool for selecting an operating point according to the desired rate-energy-fairness tradeoff.
 
-\begin{figure}[!t]
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.92\columnwidth]{figures/operator_objective_vs_lambda.pdf}
+\includegraphics[width=0.88\columnwidth]{figures/operator_objective_vs_lambda.pdf}
 \caption{Operator objective versus the power cost coefficient for the proposed game-based method with $M=40$ and $K=10$.}
 \label{fig:operator_price}
 \end{figure}
 
 Fig.~\ref{fig:operator_price} evaluates the price-setting decision using $V_{\mathrm{op}}(\lambda)$. Among the tested candidate prices, $\lambda=0.07$ gives the largest average operator objective. This result gives a simple Stackelberg-style implementation: the CPU/operator first selects $\lambda^*$ from a candidate set, and users then converge to the corresponding lower-level Nash equilibrium through distributed best-response updates.
 
+\FloatBarrier
+
 \subsubsection{Fairness and Ablation}
 
-\begin{figure}[!t]
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.92\columnwidth]{figures/fairness_vs_aps.pdf}
+\includegraphics[width=0.88\columnwidth]{figures/fairness_vs_aps.pdf}
 \caption{Jain's fairness index versus the number of APs for different power allocation schemes with $K=20$ and $\lambda=0.05$.}
 \label{fig:fairness}
 \end{figure}
 
 Fig.~\ref{fig:fairness} presents Jain's fairness index under different AP densities. Fractional power control provides strong fairness by compensating weak channels, but it requires higher power consumption. In contrast, the proposed weighted game offers a more balanced tradeoff among spectral efficiency, energy efficiency, and fairness.
 
-\begin{figure}[!t]
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.92\columnwidth]{figures/fairness_ablation_vs_users.pdf}
+\includegraphics[width=0.88\columnwidth]{figures/fairness_ablation_vs_users.pdf}
 \caption{Ablation study of the fairness-aware utility design. The unweighted game uses $w_k=1$, while the proposed game uses channel-aware fairness weights.}
 \label{fig:ablation}
 \end{figure}
 
 Fig.~\ref{fig:ablation} compares the weighted game with the unweighted game. The proposed fairness-aware utility consistently improves Jain's fairness index; for example, when $K=20$, the fairness index increases from approximately $0.367$ to approximately $0.435$. This result confirms the effectiveness of the channel-aware weight $w_k$.
+
+\FloatBarrier
 
 \section{Limitations and Extensions}
 
