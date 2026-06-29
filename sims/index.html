@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cell-Free Massive MIMO Game Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="topbar">
+      <div>
+        <p class="eyebrow">Cell-Free Massive MIMO</p>
+        <h1>Game-Theoretic Uplink Power Control</h1>
+      </div>
+      <div class="status-card">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Paused</span>
+      </div>
+    </section>
+
+    <section class="dashboard">
+      <aside class="controls" aria-label="Simulation controls">
+        <div class="control-row">
+          <label for="apCount">APs</label>
+          <output id="apCountValue">40</output>
+          <input id="apCount" type="range" min="12" max="64" step="4" value="40">
+        </div>
+        <div class="control-row">
+          <label for="userCount">Users</label>
+          <output id="userCountValue">10</output>
+          <input id="userCount" type="range" min="4" max="24" step="2" value="10">
+        </div>
+        <div class="control-row">
+          <label for="lambdaCost">Price lambda</label>
+          <output id="lambdaValue">0.05</output>
+          <input id="lambdaCost" type="range" min="0.01" max="0.12" step="0.01" value="0.05">
+        </div>
+        <div class="control-row">
+          <label for="relaxation">Relaxation</label>
+          <output id="relaxationValue">0.55</output>
+          <input id="relaxation" type="range" min="0.15" max="0.85" step="0.05" value="0.55">
+        </div>
+        <div class="control-row">
+          <label for="speed">Speed</label>
+          <output id="speedValue">20</output>
+          <input id="speed" type="range" min="1" max="20" step="1" value="20">
+        </div>
+        <div class="button-row">
+          <button id="toggleRun" type="button">Run</button>
+          <button id="stepOnce" type="button">Step</button>
+          <button id="reset" type="button">Reset</button>
+        </div>
+      </aside>
+
+      <section class="visual-panel">
+        <canvas id="networkCanvas" width="760" height="520" aria-label="Cell-free network visualization"></canvas>
+      </section>
+
+      <section class="metrics">
+        <article class="metric">
+          <span>Iteration</span>
+          <strong id="iterationMetric">0</strong>
+        </article>
+        <article class="metric">
+          <span>Average SE</span>
+          <strong id="avgSeMetric">0.00</strong>
+        </article>
+        <article class="metric">
+          <span>Energy Efficiency</span>
+          <strong id="eeMetric">0.00</strong>
+        </article>
+        <article class="metric">
+          <span>Jain Fairness</span>
+          <strong id="fairnessMetric">0.00</strong>
+        </article>
+        <article class="chart-card">
+          <h2>User Power</h2>
+          <canvas id="powerChart" width="360" height="180"></canvas>
+        </article>
+      </section>
+    </section>
+
+    <article class="chart-card utility-wide">
+      <h2>Total Utility</h2>
+      <canvas id="utilityChart" width="1320" height="340"></canvas>
+    </article>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

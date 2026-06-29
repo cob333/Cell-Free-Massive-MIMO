@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.10.12)  30 JUN 2026 01:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.10.12)  30 JUN 2026 02:57
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -357,24 +357,24 @@ Underfull \hbox (badness 4479) in paragraph at lines 178--179
 <figures/convergence_utility.pdf, id=40, 421.575pt x 301.125pt>
 File: figures/convergence_utility.pdf Graphic file (type pdf)
 <use figures/convergence_utility.pdf>
-Package pdftex.def Info: figures/convergence_utility.pdf  used on input line 34
-8.
+Package pdftex.def Info: figures/convergence_utility.pdf  used on input line 35
+0.
 (pdftex.def)             Requested size: 221.76123pt x 158.40083pt.
 <figures/convergence_power_delta.pdf, id=41, 421.575pt x 301.125pt>
 File: figures/convergence_power_delta.pdf Graphic file (type pdf)
 <use figures/convergence_power_delta.pdf>
 Package pdftex.def Info: figures/convergence_power_delta.pdf  used on input lin
-e 357.
+e 359.
 (pdftex.def)             Requested size: 221.76123pt x 158.40083pt.
 <figures/avg_se_vs_users.pdf, id=42, 421.575pt x 301.125pt>
 File: figures/avg_se_vs_users.pdf Graphic file (type pdf)
 <use figures/avg_se_vs_users.pdf>
-Package pdftex.def Info: figures/avg_se_vs_users.pdf  used on input line 370.
+Package pdftex.def Info: figures/avg_se_vs_users.pdf  used on input line 372.
 (pdftex.def)             Requested size: 221.76123pt x 158.40083pt.
 <figures/ee_vs_lambda.pdf, id=43, 421.575pt x 301.125pt>
 File: figures/ee_vs_lambda.pdf Graphic file (type pdf)
 <use figures/ee_vs_lambda.pdf>
-Package pdftex.def Info: figures/ee_vs_lambda.pdf  used on input line 383.
+Package pdftex.def Info: figures/ee_vs_lambda.pdf  used on input line 385.
 (pdftex.def)             Requested size: 221.76123pt x 158.40083pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -385,12 +385,12 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 File: figures/operator_objective_vs_lambda.pdf Graphic file (type pdf)
 <use figures/operator_objective_vs_lambda.pdf>
 Package pdftex.def Info: figures/operator_objective_vs_lambda.pdf  used on inpu
-t line 392.
+t line 394.
 (pdftex.def)             Requested size: 221.76123pt x 158.40083pt.
 <figures/fairness_vs_aps.pdf, id=51, 421.575pt x 301.125pt>
 File: figures/fairness_vs_aps.pdf Graphic file (type pdf)
 <use figures/fairness_vs_aps.pdf>
-Package pdftex.def Info: figures/fairness_vs_aps.pdf  used on input line 405.
+Package pdftex.def Info: figures/fairness_vs_aps.pdf  used on input line 407.
 (pdftex.def)             Requested size: 221.76123pt x 158.40083pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -399,7 +399,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 File: figures/fairness_ablation_vs_users.pdf Graphic file (type pdf)
 <use figures/fairness_ablation_vs_users.pdf>
 Package pdftex.def Info: figures/fairness_ablation_vs_users.pdf  used on input 
-line 414.
+line 416.
 (pdftex.def)             Requested size: 221.76123pt x 158.40083pt.
  [6 <./figures/ee_vs_lambda.pdf> <./figures/operator_objective_vs_lambda.pdf> <
 ./figures/fairness_vs_aps.pdf> <./figures/fairness_ablation_vs_users.pdf>]
@@ -451,7 +451,7 @@ exmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/20
 ist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2024/texmf-dist/fonts
 /type1/urw/times/utmr8a.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/urw
 /times/utmri8a.pfb>
-Output written on cell_free_game_power_control.pdf (7 pages, 2646243 bytes).
+Output written on cell_free_game_power_control.pdf (7 pages, 2646681 bytes).
 PDF statistics:
  152 PDF objects out of 1000 (max. 8388607)
  90 compressed objects within 1 object stream
